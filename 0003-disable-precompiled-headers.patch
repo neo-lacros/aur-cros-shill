@@ -1,0 +1,34 @@
+--- a/shill/BUILD.gn
++++ b/shill/BUILD.gn
+@@ -401,10 +401,11 @@
+ 
+   # Workaround for b/266863330: disable PCH when the user generates
+   # compilation database for an editor.
+-  if (!use.compdb_only && !use.compilation_database) {
+-    precompiled_header = "pch/pch.h"
+-    precompiled_source = "pch/pch.h"
+-  }
++  # Disabled in Arch packaging due to flaky PCH temp rename failures.
++  # if (!use.compdb_only && !use.compilation_database) {
++  #   precompiled_header = "pch/pch.h"
++  #   precompiled_source = "pch/pch.h"
++  # }
+ 
+   all_dependent_pkg_deps = [
+     "libmetrics",
+@@ -904,10 +905,11 @@
+ 
+     # Workaround for b/266863330: disable PCH when the user generates
+     # compilation database for an editor.
+-    if (!use.compdb_only && !use.compilation_database) {
+-      precompiled_header = "pch/pch_test.h"
+-      precompiled_source = "pch/pch_test.h"
+-    }
++    # Disabled in Arch packaging due to flaky PCH temp rename failures.
++    # if (!use.compdb_only && !use.compilation_database) {
++    #   precompiled_header = "pch/pch_test.h"
++    #   precompiled_source = "pch/pch_test.h"
++    # }
+     deps = [
+       ":libshill",
+       ":mobile_operator_db-db",

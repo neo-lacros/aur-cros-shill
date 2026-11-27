@@ -1,0 +1,10 @@
+--- a/shill/store/pkcs11_util.h
++++ b/shill/store/pkcs11_util.h
+@@ -6,6 +6,7 @@
+ #ifndef SHILL_STORE_PKCS11_UTIL_H_
+ #define SHILL_STORE_PKCS11_UTIL_H_
+ 
++#include <climits>
+ #include <optional>
+ #include <string>
+ #include <string_view>

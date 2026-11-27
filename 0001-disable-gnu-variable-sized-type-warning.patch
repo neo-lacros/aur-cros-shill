@@ -1,0 +1,10 @@
+--- a/shill/BUILD.gn
++++ b/shill/BUILD.gn
+@@ -227,6 +227,7 @@
+ }
+ 
+ static_library("libshill") {
++  cflags_cc = [ "-Wno-gnu-variable-sized-type-not-at-end" ]
+   sources = [
+     "cellular/apn_list.cc",
+     "cellular/carrier_entitlement.cc",

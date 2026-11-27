@@ -1,0 +1,10 @@
+--- a/shill/wifi/wifi_rf.h
++++ b/shill/wifi/wifi_rf.h
+@@ -5,6 +5,7 @@
+ #ifndef SHILL_WIFI_WIFI_RF_H_
+ #define SHILL_WIFI_WIFI_RF_H_
+ 
++#include <cstdint>
+ #include <string>
+ 
+ namespace shill {

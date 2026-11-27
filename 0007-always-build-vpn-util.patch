@@ -1,0 +1,18 @@
+--- a/shill/BUILD.gn
++++ b/shill/BUILD.gn
+@@ -363,6 +363,7 @@
+     "vpn/vpn_metrics.cc",
+     "vpn/vpn_provider.cc",
+     "vpn/vpn_service.cc",
++    "vpn/vpn_util.cc",
+     "vpn/vpn_types.cc",
+     "wifi/hotspot_device.cc",
+     "wifi/hotspot_service.cc",
+@@ -437,7 +438,6 @@
+       "vpn/openvpn_management_server.cc",
+       "vpn/third_party_vpn_driver.cc",
+       "vpn/vpn_connection.cc",
+-      "vpn/vpn_util.cc",
+       "vpn/wireguard_driver.cc",
+     ]
+   }

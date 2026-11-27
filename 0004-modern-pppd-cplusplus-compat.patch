@@ -1,0 +1,39 @@
+diff -uNrp a/shill/ppp_daemon.cc b/shill/ppp_daemon.cc
+--- a/shill/ppp_daemon.cc	2026-11-24 00:09:36.948423198 +0700
++++ b/shill/ppp_daemon.cc	2026-11-24 00:09:36.948507670 +0700
+@@ -19,10 +19,7 @@
+ extern "C" {
+ // A struct member in pppd.h has the name 'class'.
+ #define class class_num
+-// pppd.h defines a bool type.
+-#define bool pppd_bool_t
+ #include <pppd/pppd.h>
+-#undef bool
+ #undef class
+ }
+ 
+diff -uNrp a/shill/shims/ppp.cc b/shill/shims/ppp.cc
+--- a/shill/shims/ppp.cc	2026-11-24 00:09:36.948591184 +0700
++++ b/shill/shims/ppp.cc	2026-11-24 00:09:36.948656527 +0700
+@@ -11,17 +11,16 @@
+ 
+ #include <base/check.h>
+ 
++#include <stdint.h>
++
+ extern "C" {
++#define class class_num
+ #include <pppd/fsm.h>
+ #include <pppd/ipcp.h>
+-
+-#define class class_num
+-#define bool pppd_bool_t
+ #include <pppd/pppd.h>
+-#undef bool
+-#undef class
+ #undef STOPPED
+ #include <pppd/lcp.h>
++#undef class
+ }
+ 
+ #include <arpa/inet.h>
