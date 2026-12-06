@@ -18,6 +18,7 @@ pkgbase = cros-shill
 	makedepends = llvm
 	makedepends = ninja
 	makedepends = pkgconf
+	makedepends = ppp
 	makedepends = python
 	makedepends = util-linux-libs
 	depends = c-ares

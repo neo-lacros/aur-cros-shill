@@ -50,6 +50,7 @@ makedepends=(
   'llvm'
   'ninja'
   'pkgconf'
+  'ppp'
   'python'
   'util-linux-libs'
 )
@@ -196,6 +197,8 @@ build() {
   export CXX=clang++
   export AR=llvm-ar
   export PKG_CONFIG_IGNORE_CONFLICTS=1
+  # libc++ no longer includes <cstring>/<cstdint> transitively.
+  export CXXFLAGS="${CXXFLAGS:-} -include cstring -include cstdint"
 
   platform2-arch-build \
     --pkg shill \
