@@ -199,6 +199,8 @@ build() {
   export PKG_CONFIG_IGNORE_CONFLICTS=1
   # libc++ no longer includes <cstring>/<cstdint> transitively.
   export CXXFLAGS="${CXXFLAGS:-} -include cstring -include cstdint"
+  # cros-dbus-client-headers' libpatchpanel-client.pc omits -lpatchpanel-client.
+  export LDFLAGS="${LDFLAGS:-} -lpatchpanel-client"
 
   platform2-arch-build \
     --pkg shill \
